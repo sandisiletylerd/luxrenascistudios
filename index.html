@@ -24,15 +24,15 @@
     </button>
 
     <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#work">Our work</a>
       <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/production-background.jpg" aria-hidden="true">
+        <source src="assets/wilderness-broll.mp4" type="video/mp4">
+      </video>
       <div class="hero-art" aria-label="Luxrenasci Studios entry emblem">
         <div class="metal-logo" tabindex="0" aria-label="Luxrenasci metallic logo, hover to spin">
           <div class="logo-mark" aria-hidden="true"></div>
@@ -40,77 +40,17 @@
         <div class="logo-wordmark" aria-label="Luxrenasci">LUXRENASCI</div>
       </div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent production studio · South Africa</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Videography | Media | Cinematography | Creative</p>
         <h1 id="hero-title">REBORN<br> <span class="accent-text">IN LIGHT</span></h1>
-        <p class="hero-intro">taking imagination into consideration.</p>
-        <a class="button button-primary" href="#work">View our work <span aria-hidden="true">↘</span></a>
+        <p class="hero-intro">
       </div>
       <div class="hero-bottom">
         <span>Film · Image · Story</span>
-        <a href="#about">Scroll to explore <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-
-    <section class="about section-wrap section-block" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="eyebrow">01 / Who we are</p>
-        <h2 id="about-title">Rooted here.<br><span class="muted-text">Ready to go anywhere.</span></h2>
-      </div>
-      <div class="about-copy">
-        <p>Luxrenasci Studios is a production company based in Gauteng, South Africa. We create visual work with care,photography and videography.</p>
-        
-        <a class="text-link" href="#contact">Tell us what you’re imagining <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="services section-wrap section-block" id="services" aria-labelledby="services-title">
-      <div class="section-heading">
-        <p class="eyebrow">02 / What we do</p>
-        <h2 id="services-title">Ideas, made <span class="accent-text">visible.</span></h2>
-      </div>
-      <div class="service-grid">
-        <article class="service-card">
-          <div class="service-visual">
-            <img src="assets/photography.jpg" alt="Camera and lenses used for photography" loading="lazy">
-            <span class="service-number">01</span>
-            <span class="service-symbol" aria-hidden="true">◎</span>
-          </div>
-          <h3>Photography</h3>
-          <p>Thoughtful images that hold a moment, a mood or a message.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-visual">
-            <img src="assets/music-videos.jpg" alt="Young performers in a community drumming session" loading="lazy">
-            <span class="service-number">02</span>
-            <span class="service-symbol" aria-hidden="true">◉</span>
-          </div>
-          <h3>Community Storytelling</h3>
-          <p>Authentic visual narratives that capture culture, youth and lived moments with heart.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="work section-wrap section-block" id="work" aria-labelledby="work-title">
-      <div class="work-heading">
-        <div class="section-heading">
-          <p class="eyebrow">03 / Selected work</p>
-          <h2 id="work-title">A place for <span class="accent-text">your stories.</span></h2>
-        </div>
-      </div>
-      <div class="portfolio-grid">
-        <figure class="portfolio-item" tabindex="0" aria-label="Evening portraits project">
-          <img src="assets/photography.jpg" alt="Evening portraits project" loading="lazy">
-          <figcaption><span>Evening Portraits</span><span>portrait storytelling</span></figcaption>
-        </figure>
-        <figure class="portfolio-item" tabindex="0" aria-label="Brand campaign project">
-          <img src="assets/short-films.jpg" alt="Brand campaign project" loading="lazy">
-          <figcaption><span>Brand Campaign</span><span>product storytelling</span></figcaption>
-        </figure>
       </div>
     </section>
 
     <section class="contact section-wrap section-block" id="contact" aria-labelledby="contact-title">
-      <p class="eyebrow">04 / Start a conversation</p>
+      <p class="eyebrow">01 /by TYLER </p>
       <div class="contact-layout">
         <div>
           <h2 id="contact-title">contact us<br>down below<span class="accent-text"></span></h2>
@@ -168,24 +108,5 @@
     <a class="back-to-top" href="#home">Back to top ↑</a>
   </footer>
 
-  <div class="portfolio-modal" id="portfolio-modal" aria-hidden="true">
-    <div class="portfolio-modal-backdrop" data-close-modal="true"></div>
-    <div class="portfolio-modal-panel" role="dialog" aria-modal="true" aria-labelledby="portfolio-modal-title">
-      <button class="portfolio-modal-close" type="button" aria-label="Close gallery">×</button>
-      <div class="portfolio-modal-header">
-        <p class="eyebrow">Selected work</p>
-        <h3 id="portfolio-modal-title">Photography</h3>
-      </div>
-      <div class="portfolio-modal-stage">
-        <button class="portfolio-modal-nav prev" type="button" aria-label="Previous image">←</button>
-        <img id="portfolio-modal-image" src="assets/photography.jpg" alt="Portfolio gallery image">
-        <button class="portfolio-modal-nav next" type="button" aria-label="Next image">→</button>
-      </div>
-      <div class="portfolio-modal-meta">
-        <span id="portfolio-modal-counter">1 / 3</span>
-        <p id="portfolio-modal-description">Company photography</p>
-      </div>
-    </div>
-  </div>
 </body>
 </html>

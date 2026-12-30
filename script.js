@@ -1,15 +1,6 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#site-navigation");
 const metalLogo = document.querySelector(".metal-logo");
-const modal = document.getElementById("portfolio-modal");
-const modalImage = document.getElementById("portfolio-modal-image");
-const modalTitle = document.getElementById("portfolio-modal-title");
-const modalCounter = document.getElementById("portfolio-modal-counter");
-const modalDescription = document.getElementById("portfolio-modal-description");
-const modalCloseButton = document.querySelector(".portfolio-modal-close");
-const modalPrev = document.querySelector(".portfolio-modal-nav.prev");
-const modalNext = document.querySelector(".portfolio-modal-nav.next");
-const portfolioItems = document.querySelectorAll(".portfolio-item");
 
 function closeMenu() {
   if (menuButton && navigation) {
@@ -35,9 +26,6 @@ if (menuButton && navigation) {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closeMenu();
-    if (modal && modal.classList.contains("is-open")) {
-      closeGallery();
-    }
   }
 });
 
@@ -64,77 +52,6 @@ if (metalLogo) {
   metalLogo.addEventListener("blur", () => {
     metalLogo.style.setProperty("--tilt-x", "0deg");
     metalLogo.style.setProperty("--tilt-y", "0deg");
-  });
-}
-
-let currentGallery = [];
-let currentGalleryIndex = 0;
-
-function closeGallery() {
-  if (!modal) return;
-  modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-function openGallery(item) {
-  if (!modal || !modalImage || !modalTitle || !modalCounter || !modalDescription) return;
-
-  const galleryTitle = item.dataset.galleryTitle || item.querySelector("figcaption span:last-child")?.textContent || "Portfolio";
-  const galleryImages = (item.dataset.galleryImages || "").split(",").map((image) => image.trim()).filter(Boolean);
-
-  if (galleryImages.length === 0) {
-    galleryImages.push(item.querySelector("img")?.src || "");
-  }
-
-  currentGallery = galleryImages;
-  currentGalleryIndex = 0;
-  modalTitle.textContent = galleryTitle;
-  modalDescription.textContent = galleryTitle + " portfolio";
-  modalImage.src = galleryImages[0];
-  modalImage.alt = galleryTitle + " portfolio image";
-  modalCounter.textContent = `1 / ${galleryImages.length}`;
-  modal.classList.add("is-open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function updateGalleryFrame() {
-  if (!modalImage || !modalCounter || currentGallery.length === 0) return;
-  const imageSrc = currentGallery[currentGalleryIndex];
-  modalImage.src = imageSrc;
-  modalImage.alt = `${modalTitle.textContent} portfolio image ${currentGalleryIndex + 1}`;
-  modalCounter.textContent = `${currentGalleryIndex + 1} / ${currentGallery.length}`;
-}
-
-portfolioItems.forEach((item) => {
-  item.addEventListener("click", () => {
-    openGallery(item);
-  });
-
-  item.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openGallery(item);
-    }
-  });
-
-  item.tabIndex = 0;
-});
-
-if (modalCloseButton) {
-  modalCloseButton.addEventListener("click", closeGallery);
-}
-
-if (modal && modal.dataset && modal.dataset.closeModal !== undefined) {
-  // handled by the backdrop click below
-}
-
-if (modal) {
-  modal.addEventListener("click", (event) => {
-    if (event.target.matches("[data-close-modal='true']") || event.target === modal) {
-      closeGallery();
-    }
   });
 }
 
@@ -204,18 +121,3 @@ if (inquiryForm) {
   });
 }
 
-if (modalPrev) {
-  modalPrev.addEventListener("click", () => {
-    if (!currentGallery.length) return;
-    currentGalleryIndex = (currentGalleryIndex - 1 + currentGallery.length) % currentGallery.length;
-    updateGalleryFrame();
-  });
-}
-
-if (modalNext) {
-  modalNext.addEventListener("click", () => {
-    if (!currentGallery.length) return;
-    currentGalleryIndex = (currentGalleryIndex + 1) % currentGallery.length;
-    updateGalleryFrame();
-  });
-}
