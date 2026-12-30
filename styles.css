@@ -1320,12 +1320,19 @@ h1 {
   }
 
   .hero-art {
-    top: auto;
-    right: -23%;
-    bottom: 8%;
-    width: 77vw;
+    right: auto;
+    bottom: auto;
+    width: 100%;
     transform: none;
     opacity: 0.7;
+  }
+
+  .logo-wordmark {
+    font-size: clamp(32px, 10.5vw, 42px);
+  }
+
+  .hero-video {
+    object-position: 75% center;
   }
 
   .hero-bottom {
